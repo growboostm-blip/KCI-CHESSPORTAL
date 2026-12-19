@@ -96,7 +96,7 @@ $("#q").oninput=$("#lf").onchange=r;r()},
 async puz(){$("#v").innerHTML=upForm(true)+`<div id="pl"></div>`;await plist()},
 async ind(){$("#v").innerHTML=upForm(false)+`<div id="pl"></div>`;await plist(true)},
 async files(){const f=await api("uploads");$("#v").innerHTML=`<div class="card"><h3>Student PGN uploads</h3>${f.map(x=>`<div class="row"><div class="s"><b>${esc(x.name)}</b><br><small>${esc(x.studentName)} · ${new Date(x.created).toLocaleDateString()}</small></div><button class="btn" onclick='dl(${JSON.stringify(x.name)},${JSON.stringify(x.pgn)})'>Download</button><button class="btn" onclick='toBoard(${JSON.stringify(x.pgn)})'>View</button></div>`).join("")||"<small>Nothing yet</small>"}</div>`},
-async mine(){await plist()&&0;$("#v").innerHTML=`<div id="pl"></div>`;await plist()},
+async mine(){$("#v").innerHTML=`<div id="pl"></div>`;await plist()},
 async up(){$("#v").innerHTML=`<div class="card"><h3>Upload your PGN</h3><input type="file" id="uf" accept=".pgn,.txt"><p><button class="btn g" id="ub">Upload</button></p></div><div class="card" id="my"></div>`;
 $("#ub").onclick=async()=>{const f=$("#uf").files[0];if(!f)return;await api("uploads","POST",{name:f.name,pgn:await f.text()});alert("Uploaded");go("up")};
 const f=await api("uploads");$("#my").innerHTML=f.map(x=>`<div class="row"><div class="s">${esc(x.name)}</div><button class="btn" onclick='toBoard(${JSON.stringify(x.pgn)})'>View</button></div>`).join("")},
